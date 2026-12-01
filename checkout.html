@@ -40,6 +40,11 @@
                     <p id="paymentCountdown" class="payment-countdown" aria-live="polite"></p>
                 </div>
 
+                <aside class="checkout-summary-card">
+                    <h2>Resumo do pagamento</h2>
+                    <div id="checkoutSummary" class="checkout-summary-list"></div>
+                </aside>
+
                 <div class="checkout-benefits">
                     <span>Profissionais verificadas</span>
                     <span>Agendamento seguro</span>
@@ -53,10 +58,7 @@
                 </div>
             </div>
 
-            <aside class="checkout-summary-card">
-                <h2>Resumo do pagamento</h2>
-                <div id="checkoutSummary" class="checkout-summary-list"></div>
-            </aside>
+
 
         </section>
     </main>
@@ -243,9 +245,11 @@
                     <strong>${formatCurrency(payment.reservation)}</strong>
                 </p>
 
-                <p class="summary-balance">
-                    Após o serviço integralmente realizado, pagar:<br>
-                    <strong>${formatCurrency(payment.balance)}</strong>
+                    <p class="summary-balance">
+                    Saldo total após a entrada:<br>
+                    <strong>${formatCurrency(payment.balance)}</strong><br>
+                    Dividido entre as ${payment.quantity} data(s),
+                    com pagamento após cada serviço realizado.
                 </p>
 
                 <hr>
@@ -450,7 +454,8 @@ Observações: ${firstAppointment.notes || "Nenhuma"}
 
 Valor total: ${formatCurrency(payment.total)}
 Reserva de 40% confirmada: ${formatCurrency(payment.reservation)}
-Saldo no dia: ${formatCurrency(payment.balance)}
+Saldo total após a entrada: ${formatCurrency(payment.balance)}
+Dividido entre ${payment.quantity} data(s), após cada serviço realizado.
 Transporte estimado: ${formatCurrency(payment.transportTotal)}
             `;
 
