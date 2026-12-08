@@ -179,6 +179,11 @@
                             </select>
                         </label>
 
+                        <div id="appointmentPaymentDetails" style="display:none;">
+                            <h3>Valores do agendamento</h3>
+                            <div id="appointmentPaymentDetailsContent"></div>
+                        </div>
+
                         <div class="admin-actions">
                             <button type="submit" id="saveAppointmentButton">Salvar agendamento</button>
                             <button type="button" id="generateBalancePaymentButton" class="secondary" style="display:none;">
@@ -1316,6 +1321,44 @@ Qualquer dúvida, fale conosco por aqui. Obrigada por escolher a Hub da Diarista
                 appointment?.frequencia || "Datas selecionadas";
             document.getElementById("apptNotes").value = appointment?.observacoes || "";
             document.getElementById("apptStatus").value = appointment?.status || "Aguardando confirmação";
+
+                        const paymentDetails = document.getElementById("appointmentPaymentDetails");
+            const paymentDetailsContent = document.getElementById("appointmentPaymentDetailsContent");
+
+            paymentDetails.style.display = isNew ? "none" : "block";
+            paymentDetailsContent.replaceChildren();
+
+            if (!isNew) {
+                const fields = [
+                    ["Transporte", appointment.transporte],
+                    ["Valor total", appointment.valorTotal],
+                    ["Reserva", appointment.reserva],
+                    ["Saldo", appointment.saldo]
+                ];
+
+                fields.forEach(function ([label, value]) {
+                    const line = document.createElement("p");
+                    const title = document.createElement("strong");
+                    title.textContent = label + ": ";
+
+                    const number = Number(value);
+                    const formatted = value === "" || value == null || !Number.isFinite(number)
+                        ? "Não informado"
+                        : formatCurrency(number);
+
+                    line.append(title, document.createTextNode(formatted));
+                    paymentDetailsContent.appendChild(line);
+                });
+
+                const paymentLine = document.createElement("p");
+                const paymentTitle = document.createElement("strong");
+                paymentTitle.textContent = "Pagamento: ";
+                paymentLine.append(
+                    paymentTitle,
+                    document.createTextNode(appointment.pagamento || "Não informado")
+                );
+                paymentDetailsContent.appendChild(paymentLine);
+            }
 
             deleteAppointmentButton.style.display = isNew ? "none" : "inline-flex";
             const hasBalance = Number(appointment?.saldo || 0) > 0;
