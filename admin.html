@@ -1497,10 +1497,15 @@ Serviço: ${appointment.servico || "-"}
 Data: ${formatDateBR(appointment.dataAgendamento)}
 Valor do saldo: ${formatCurrency(result.amount)}
 
-Pague com segurança pelo link abaixo:
+Pague o saldo do serviço com segurança pelo link abaixo:
 ${result.paymentLink}
 
-Este link fica disponível por 7 dias. Obrigada por escolher a Hub da Diarista.`;
+O link do saldo fica disponível por 7 dias.
+
+Gostou do atendimento? Se desejar, você também pode deixar uma caixinha de qualquer valor. A contribuição é totalmente opcional e separada do pagamento do serviço:
+https://link.mercadopago.com.br/hubdadiarista
+
+Obrigada por escolher a Hub da Diarista.`;
 
                 const phone = formatWhatsAppNumber(appointment.whatsapp);
 
