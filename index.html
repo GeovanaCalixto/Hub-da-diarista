@@ -895,10 +895,11 @@ Prazo informado à cliente: até 24 horas para envio do orçamento.`;
 
             return "Outra região - confirmar pelo WhatsApp";
         }
-
+        
         function isWeekend(date) {
-            return parseLocalDate(date).getDay() === 0;
-        }
+        const diaDaSemana = parseLocalDate(date).getDay();
+        return diaDaSemana === 0 || diaDaSemana === 6;
+       }
 
         function parseLocalDate(value) {
             return new Date(value + "T00:00:00");
